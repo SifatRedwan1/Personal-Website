@@ -1,0 +1,126 @@
+---
+interface Publication {
+  title: string;
+  authors: string;
+  venue: string;
+  year: number;
+  link?: string;
+  doi?: string;
+  type: "journal" | "conference" | "preprint";
+}
+
+const publications: Publication[] = [
+  {
+    title: "Reactions and Engagement of Individuals with Dementia Toward Humanoid Assistive Robots: A Study Using the Pepper Robot",
+    authors: "Khan, A., Wahid, S. R., Sattar, J., & Khashayar, P.",
+    venue: "Context Sensitive Health Informatics: AI for Social Good (IOS Press)",
+    year: 2025,
+    doi: "10.3233/SHTI250239",
+    type: "conference",
+  },
+  {
+    title: "An Explainable-AI Based Approach Towards Measuring Cognitive Reserve",
+    authors: "Wahid, S. R., Saheel, S., Quigley, J., & Khan, A.",
+    venue: "Context Sensitive Health Informatics: AI for Social Good (IOS Press)",
+    year: 2025,
+    doi: "10.3233/SHTI250243",
+    type: "conference",
+  },
+  {
+    title: "Grasp-and-lift detection from EEG signal using convolutional neural network",
+    authors: "Hasan, M. K., Wahid, S. R., Rahman, F., Maliha, S. K., & Rahman, S. B.",
+    venue: "2022 International Conference on Advancement in Electrical and Electronic Engineering (ICAEEE)",
+    year: 2022,
+    doi: "10.1109/icaeee54957.2022.9836375",
+    type: "conference",
+  },
+  {
+    title: "Challenges of deep learning methods for COVID-19 detection using public datasets",
+    authors: "Hasan, M. K., Alam, M. A., Dahal, L., Roy, S., Wahid, S. R., Elahi, M. T. E., ... & Khanal, B.",
+    venue: "Informatics in Medicine Unlocked",
+    year: 2022,
+    doi: "10.1016/j.imu.2022.100945",
+    type: "journal",
+  },
+  {
+    title: "Brain Computer Interface: A Survey",
+    authors: "Boyapati, Y. M., Noshin, A., Wahid, S., & Khan, A.",
+    venue: "Advances in Bioelectromagnetism",
+    year: 2026,
+    doi: "10.1016/B978-0-443-41624-8.00021-8",
+    type: "journal",
+  },
+  {
+    title: "Electroencephalography Biomarkers for prodromal Alzheimer’s Disease: Applications in early diagnosis, treatment, and monitoring",
+    authors: "Noshin, A., Boyapati, Y. M., Wahid, S., & Khan, A.",
+    venue: "Advances in Bioelectromagnetism",
+    year: 2026,
+    doi: "10.1016/B978-0-443-41624-8.00014-0",
+    type: "journal",
+  }
+];
+
+const typeColors = {
+  journal: { bg: "bg-emerald-50", text: "text-emerald-700", border: "border-emerald-100" },
+  conference: { bg: "bg-blue-50", text: "text-blue-700", border: "border-blue-100" },
+  preprint: { bg: "bg-amber-50", text: "text-amber-700", border: "border-amber-100" },
+};
+---
+
+<section id="publications" class="py-24 bg-slate-50/50">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <h2 class="section-heading mx-auto">Publications</h2>
+      <p class="text-slate-500 mt-6 max-w-xl mx-auto">
+        Research papers and academic contributions.
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      {publications.map((pub) => (
+        <div class="reveal bg-white rounded-2xl p-8 border border-slate-100 card-hover shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+            <!-- Year Badge -->
+            <div class="flex-shrink-0">
+              <span class="inline-flex items-center justify-center w-16 h-16 bg-primary-50 text-primary-700 font-bold text-lg rounded-xl">
+                {pub.year}
+              </span>
+            </div>
+
+            <!-- Content -->
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class={`px-3 py-1 text-xs font-semibold rounded-full ${typeColors[pub.type].bg} ${typeColors[pub.type].text} ${typeColors[pub.type].border} border capitalize`}>
+                  {pub.type}
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-800 mb-2 leading-snug">
+                {pub.link ? (
+                  <a href={pub.link} class="hover:text-primary-600 transition-colors">
+                    {pub.title}
+                  </a>
+                ) : (
+                  pub.title
+                )}
+              </h3>
+              <p class="text-sm text-slate-500 mb-1">{pub.authors}</p>
+              <p class="text-sm text-slate-400 italic">{pub.venue}</p>
+
+              {pub.link && (
+                <a
+                  href={pub.link}
+                  class="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                  View Paper
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

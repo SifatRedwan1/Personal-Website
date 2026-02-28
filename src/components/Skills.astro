@@ -1,0 +1,66 @@
+---
+interface SkillCategory {
+  name: string;
+  icon: string;
+  skills: string[];
+}
+
+const skillCategories: SkillCategory[] = [
+  {
+    name: "Languages",
+    icon: "⌨️",
+    skills: ["C", "C++", "Java", "Python", "R", "SQL", "MATLAB"],
+  },
+  {
+    name: "Frameworks/Technologies",
+    icon: "🌐",
+    skills: [
+      "Scikit-learn",
+      "Pytorch",
+      "Tensorflow",
+      "Keras",
+      "Raspberry-Pi",
+      "ROS",
+    ],
+  },
+  {
+    name: "Physiological Instruments",
+    icon: "🧠",
+    skills: ["Embrace Plus", "DSI - 24 EEG Headset", "BIOPAC MP36"],
+  },
+  {
+    name: "Tools & Platforms",
+    icon: "🛠️",
+    skills: ["Git", "Linux", "VS Code", "LaTeX"],
+  },
+];
+---
+
+<section id="skills" class="py-24 bg-slate-50/50">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16 reveal">
+      <h2 class="section-heading mx-auto">Skills</h2>
+      <p class="text-slate-500 mt-6 max-w-xl mx-auto">
+        Technologies and tools I use to bring ideas to life.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {
+        skillCategories.map((category) => (
+          <div class="reveal bg-white rounded-2xl p-8 border border-slate-100 card-hover shadow-sm">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="text-2xl">{category.icon}</span>
+              <h3 class="text-lg font-bold text-slate-800">{category.name}</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              {category.skills.map((skill) => (
+                <span class="skill-tag">{skill}</span>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
